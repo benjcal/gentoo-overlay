@@ -5,7 +5,7 @@ Personal Gentoo overlay (`masters = gentoo`, `thin-manifests = true`). No intent
 ## Ebuilds
 
 - After creating or updating an ebuild, **stop and ask the user to test it**:
-  `sudo ebuild <pkg>-<ver>.ebuild clean compile install manifest`
+  `sudo ebuild <pkg>-<ver>.ebuild manifest clean compile install`
 - **Never write a `Manifest`** — `ebuild ... manifest` generates it.
 
 ## Conventions
