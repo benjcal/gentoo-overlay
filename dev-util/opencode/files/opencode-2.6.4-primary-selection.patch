@@ -1,0 +1,66 @@
+--- a/packages/tui/src/app.tsx
++++ b/packages/tui/src/app.tsx
+@@ -624,7 +624,7 @@
+ 
+     await clipboard
+       .write(text)
+-      .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
++      .then(() => toast.show({ message: "Copied", variant: "info" }))
+       .catch(toast.error)
+ 
+     renderer.clearSelection()
+--- a/packages/tui/src/clipboard.ts
++++ b/packages/tui/src/clipboard.ts
+@@ -55,7 +55,7 @@
+       // OpenTUI rejects NUL before any destination; host clipboard text cannot contain it.
+       const result = await clipboard.writeText(text.replaceAll("\0", ""), {
+         destination: "all-available",
+-        selection: "clipboard",
++        selection: "primary",
+       })
+       if (result.host.status === "written" || result.terminal.status === "attempted") return
+       if (result.host.status === "failed") throw result.host.error
+--- a/packages/tui/src/component/dialog-go-upsell.tsx
++++ b/packages/tui/src/component/dialog-go-upsell.tsx
+@@ -387,7 +387,7 @@
+     const value = current.instructions.match(OAUTH_CODE)?.[0] ?? current.url
+     clipboard
+       .write(value)
+-      .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
++      .then(() => toast.show({ message: "Copied", variant: "info" }))
+       .catch(toast.error)
+   }
+ 
+--- a/packages/tui/src/component/dialog-integration.tsx
++++ b/packages/tui/src/component/dialog-integration.tsx
+@@ -799,7 +799,7 @@
+     const value = props.attempt.instructions.match(OAUTH_CODE)?.[0] ?? props.attempt.url
+     clipboard
+       .write(value)
+-      .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
++      .then(() => toast.show({ message: "Copied", variant: "info" }))
+       .catch(toast.error)
+   }
+ 
+--- a/packages/tui/src/routes/session/index.tsx
++++ b/packages/tui/src/routes/session/index.tsx
+@@ -1681,7 +1681,7 @@
+           if (options.action === "copy") {
+             await clipboard.write(content)
+             dialog.clear()
+-            toast.show({ message: "Copied to clipboard", variant: "success" })
++            toast.show({ message: "Copied", variant: "success" })
+             return
+           }
+ 
+--- a/packages/tui/src/util/selection.ts
++++ b/packages/tui/src/util/selection.ts
+@@ -55,7 +55,7 @@
+ 
+   clipboard
+     .write(clipboardText)
+-    .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
++    .then(() => toast.show({ message: "Copied", variant: "info" }))
+     .catch(toast.error)
+ 
+   // Copy never clears selection, including empty releases: clearing also resets multi-click history.
