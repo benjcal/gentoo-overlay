@@ -29,7 +29,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~riscv"
-IUSE="system-sqlite"
+IUSE="+terminal +web system-sqlite"
 
 # libnghttp2 still bundled
 # https://github.com/alexcrichton/nghttp2-rs/pull/5
@@ -65,18 +65,15 @@ pkg_setup() {
 src_configure() {
 	local myfeatures=(
 		plugins_from_target
-		web_server_capability
-		terminal
 	)
+	use terminal && myfeatures+=( terminal )
+	use web && myfeatures+=( web_server_capability )
 	# disable vendored_curl
 	cargo_src_configure --no-default-features
 }
 
 src_compile() {
 	cargo_src_compile
-	pushd ${PN}-utils 2>/dev/null || die
-	cargo_src_compile
-	popd 2>/dev/null || die
 
 	"$(cargo_target_dir)"/zellij setup --generate-completion bash > zellij.bash || die
 	"$(cargo_target_dir)"/zellij setup --generate-completion fish > zellij.fish || die
