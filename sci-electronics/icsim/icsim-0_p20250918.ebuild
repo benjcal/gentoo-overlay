@@ -35,6 +35,8 @@ src_install() {
 
 	insinto /usr/share/icsim
 	doins data/ic.png data/joypad.png data/needle.png data/spritesheet.png data/sample-can.log
+	exeinto /usr/share/icsim
+	doexe setup_vcan.sh
 
 	dodoc README.md
 }
